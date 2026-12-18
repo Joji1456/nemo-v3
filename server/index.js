@@ -37,9 +37,9 @@ const routes = {
     reply: await gemini('You are Nemo, a friendly money companion. Answer briefly in plain text using only figures from this profile. Never invent numbers; ask if something is missing. Profile: ' + JSON.stringify(profile),
       chat.map(m => ({ role: m.role, parts: [{ text: m.text }] }))),
   }),
-  '/statement': async ({ pdf }) => ({
-    rows: JSON.parse(await gemini('Extract every transaction from this bank statement as a JSON array of {date:"YYYY-MM-DD", note, amount: positive number, type:"income"|"expense", cat: one of Housing, Groceries, Transport, Bills, Subscriptions, Shopping, Fun, Health, Other}. Return [] if it is not a statement.',
-      [{ role: 'user', parts: [{ inlineData: { mimeType: 'application/pdf', data: pdf } }] }], true)),
+  '/statement': async ({ pdf, sms }) => ({
+    rows: JSON.parse(await gemini('Extract every transaction from this bank statement or SMS messages as a JSON array of {date:"YYYY-MM-DD", note, amount: positive number, type:"income"|"expense", cat: one of Housing, Groceries, Transport, Bills, Subscriptions, Shopping, Fun, Health, Other}. Return [] if none found.',
+      [{ role: 'user', parts: sms ? [{ text: sms }] : [{ inlineData: { mimeType: 'application/pdf', data: pdf } }] }], true)),
   }),
   '/profile': async ({ text }) => JSON.parse(await gemini('From this spoken introduction return JSON {name, income, budget}. income and budget are monthly numbers. Use null for anything not said.',
     [{ role: 'user', parts: [{ text }] }], true)),

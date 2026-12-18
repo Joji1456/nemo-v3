@@ -31,6 +31,16 @@ export default function More({ data, setData, token, logout, cats, s, Field, But
       credits: [...add.filter(r => r.type === 'income'), ...(d.credits || [])] }));
     setRows([]); setStatus('Added.');
   };
+  const [smsText, setSmsText] = useState('');
+  const importSms = async () => {
+    if (!smsText.trim()) return setStatus('Paste your bank/UPI SMS messages above.');
+    try {
+      setStatus('Parsing SMS…');
+      const out = await api('/statement', { sms: smsText }, token);
+      setRows(out.rows);
+      setStatus(out.rows.length ? `Found ${out.rows.length} transactions.` : 'No transactions found in SMS.');
+    } catch (e) { setStatus('Could not parse SMS: ' + e.message); }
+  };
   const remind = async () => {
     try {
       const N = require('expo-notifications');
@@ -47,6 +57,8 @@ export default function More({ data, setData, token, logout, cats, s, Field, But
   return (
     <View style={{ gap: 12 }}>
       <Button label="Upload bank statement (PDF)" onPress={upload} />
+      <Field placeholder="Paste bank/UPI SMS messages here" value={smsText} onChangeText={setSmsText} multiline />
+      <Button label="Import from SMS" onPress={importSms} />
       {!!status && <Text style={s.text}>{status}</Text>}
       {rows.map((r, i) => (
         <View key={i} style={s.row}>
