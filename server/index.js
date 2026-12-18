@@ -1,4 +1,4 @@
-// GEMINI_API_KEY="AQ.Ab8RN6J2e4EXbo4DGE6uT3jZ_ngOdfgHH600O7D_XwHwi5ksnA" node index.js  (Node 18+). db.json is a simple file database.
+// GEMINI_API_KEY="your_key" node index.js  (Node 18+). db.json is a simple file database.
 const http = require('http'), fs = require('fs'), crypto = require('crypto');
 const KEY = process.env.GEMINI_API_KEY, MODEL = process.env.GEMINI_MODEL || 'gemini-flash-latest';
 const db = fs.existsSync('db.json') ? JSON.parse(fs.readFileSync('db.json')) : { users: {}, tokens: {} };
