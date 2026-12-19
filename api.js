@@ -1,4 +1,4 @@
-export const URL = 'http://192.168.0.108:3000'; // change to your server IP
+export const URL = 'https://nemo-v3.onrender.com';
 export async function api(path, body, token) {
   const res = await fetch(URL + path, {
     method: 'POST',
