@@ -58,4 +58,4 @@ http.createServer((req, res) => {
       send(200, await route(JSON.parse(raw || '{}'), db.users[email]));
     } catch (e) { console.error(e.message); send(400, { error: e.message }); }
   });
-}).listen(3000, '0.0.0.0', () => console.log('Nemo server on port 3000'));
+}).listen(3000, '0.0.0.0', () => console.log('Nemo server running'));
