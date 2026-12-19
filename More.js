@@ -57,14 +57,14 @@ export default function More({ data, setData, token, logout, cats, s, Field, But
   return (
     <View style={{ gap: 12 }}>
       <Button label="Upload bank statement (PDF)" onPress={upload} />
-      <Field placeholder="Paste bank/UPI SMS messages here" value={smsText} onChangeText={setSmsText} multiline />
+      <Field placeholder="Paste bank/UPI SMS messages here" value={smsText} onChangeText={setSmsText} multiline numberOfLines={4} />
       <Button label="Import from SMS" onPress={importSms} />
       {!!status && <Text style={s.text}>{status}</Text>}
       {rows.map((r, i) => (
         <View key={i} style={s.row}>
           <Text style={s.text}>{r.date} {r.type}, {r.cat}</Text>
-          <Field value={r.note} onChangeText={note => edit(i, { note })} />
-          <Field value={String(r.amount)} keyboardType="numeric" onChangeText={amount => edit(i, { amount })} />
+          <Field value={r.note ?? ''} onChangeText={note => edit(i, { note })} />
+          <Field value={String(r.amount ?? '')} keyboardType="numeric" onChangeText={amount => edit(i, { amount })} />
           <Text style={s.del} onPress={() => setRows(rows.filter((_, j) => j !== i))}>Remove</Text>
         </View>
       ))}
